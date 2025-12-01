@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - Ucleve</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="css/admin.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <i class="fas fa-recycle"></i>
+                <span>Ucleve Admin</span>
+            </div>
+            <div class="nav-actions">
+                <button class="btn-login" onclick="logout()">Logout</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Dashboard Container -->
+    <div class="dashboard-container">
+        <!-- Sidebar -->
+        <aside class="dashboard-sidebar">
+            <div class="user-profile">
+                <div class="user-avatar">
+                    <i class="fas fa-user-shield"></i>
+                </div>
+                <h3>Admin Panel</h3>
+                <p>System Administrator</p>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="#overview" class="nav-link active" onclick="showAdminSection('overview')">
+                    <i class="fas fa-chart-pie"></i> Overview
+                </a>
+                <a href="#waste-management" class="nav-link" onclick="showAdminSection('waste-management')">
+                    <i class="fas fa-recycle"></i> Waste Management
+                </a>
+                <a href="#products" class="nav-link" onclick="showAdminSection('products')">
+                    <i class="fas fa-box"></i> Products
+                </a>
+                <a href="#orders" class="nav-link" onclick="showAdminSection('orders')">
+                    <i class="fas fa-shopping-cart"></i> Orders
+                </a>
+                <a href="#users" class="nav-link" onclick="showAdminSection('users')">
+                    <i class="fas fa-users"></i> Users
+                </a>
+                <a href="#analytics" class="nav-link" onclick="showAdminSection('analytics')">
+                    <i class="fas fa-chart-line"></i> Analytics
+                </a>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="dashboard-main">
+            <!-- Overview Section -->
+            <section id="overview" class="dashboard-section active">
+                <h1>Admin Dashboard Overview</h1>
+                
+                <!-- Stats Cards -->
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background: linear-gradient(135deg, #10b981, #059669);">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3 id="totalUsers">0</h3>
+                            <p>Total Users</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background: linear-gradient(135deg, #3b82f6, #2563eb);">
+                            <i class="fas fa-recycle"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3 id="totalWaste">0 kg</h3>
+                            <p>Total Waste Collected</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background: linear-gradient(135deg, #f59e0b, #d97706);">
+                            <i class="fas fa-dollar-sign"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3 id="totalRevenue">₹0</h3>
+                            <p>Total Revenue</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background: linear-gradient(135deg, #22c55e, #16a34a);">
+                            <i class="fas fa-shopping-bag"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3 id="totalOrders">0</h3>
+                            <p>Total Orders</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Charts -->
+                <div class="charts-grid">
+                    <div class="chart-card">
+                        <h3>Monthly Revenue</h3>
+                        <canvas id="revenueChart"></canvas>
+                    </div>
+                    <div class="chart-card">
+                        <h3>Material Collection</h3>
+                        <canvas id="materialCollectionChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- Recent Activity -->
+                <div class="activity-card">
+                    <h3>Recent Submissions</h3>
+                    <div id="recentSubmissions" class="activity-list">
+                        <!-- Recent submissions will be loaded here -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- Waste Management Section -->
+            <section id="waste-management" class="dashboard-section">
+                <h1>Waste Management</h1>
+                <div class="filter-bar">
+                    <select id="statusFilter" onchange="filterWasteSubmissions()">
+                        <option value="all">All Status</option>
+                        <option value="pending">Pending</option>
+                        <option value="in-process">In Process</option>
+                        <option value="completed">Completed</option>
+                    </select>
+                </div>
+                <div id="wasteManagementList" class="submissions-list">
+                    <!-- Waste submissions will be loaded here -->
+                </div>
+            </section>
+
+            <!-- Products Section -->
+            <section id="products" class="dashboard-section">
+                <h1>Product Management</h1>
+                <button class="btn btn-primary" onclick="openAddProductModal()">
+                    <i class="fas fa-plus"></i> Add New Product
+                </button>
+                <div id="productsList" class="products-admin-list">
+                    <!-- Products will be loaded here -->
+                </div>
+            </section>
+
+            <!-- Orders Section -->
+            <section id="orders" class="dashboard-section">
+                <h1>Order Management</h1>
+                <div id="adminOrdersList" class="orders-list">
+                    <!-- Orders will be loaded here -->
+                </div>
+            </section>
+
+            <!-- Users Section -->
+            <section id="users" class="dashboard-section">
+                <h1>User Management</h1>
+                <div id="usersList" class="users-list">
+                    <!-- Users will be loaded here -->
+                </div>
+            </section>
+
+            <!-- Analytics Section -->
+            <section id="analytics" class="dashboard-section">
+                <h1>Analytics & Reports</h1>
+                <div class="analytics-container">
+                    <div class="chart-card">
+                        <h3>Waste Collection by Material</h3>
+                        <canvas id="wasteByMaterialChart"></canvas>
+                    </div>
+                    <div class="chart-card">
+                        <h3>User Growth</h3>
+                        <canvas id="userGrowthChart"></canvas>
+                    </div>
+                    <div class="chart-card">
+                        <h3>Carbon Impact</h3>
+                        <canvas id="carbonImpactChart"></canvas>
+                    </div>
+                    <div class="chart-card">
+                        <h3>Product Sales</h3>
+                        <canvas id="productSalesChart"></canvas>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Add Product Modal -->
+    <div id="addProductModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeAddProductModal()">&times;</span>
+            <h2>Add New Product</h2>
+            <form id="addProductForm" onsubmit="handleAddProduct(event)">
+                <div class="form-group">
+                    <label>Product Name</label>
+                    <input type="text" id="productName" required>
+                </div>
+                <div class="form-group">
+                    <label>Category</label>
+                    <select id="productCategory" required>
+                        <option value="bags">Bags</option>
+                        <option value="bottles">Bottles</option>
+                        <option value="furniture">Furniture</option>
+                        <option value="tools">Tools</option>
+                        <option value="decor">Home Decor</option>
+                        <option value="stationery">Stationery</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Material</label>
+                    <select id="productMaterial" required>
+                        <option value="plastic">Recycled Plastic</option>
+                        <option value="paper">Recycled Paper</option>
+                        <option value="metal">Recycled Metal</option>
+                        <option value="glass">Recycled Glass</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Price (₹)</label>
+                    <input type="number" id="productPrice" required>
+                </div>
+                <div class="form-group">
+                    <label>Original Price (₹)</label>
+                    <input type="number" id="productOriginalPrice">
+                </div>
+                <div class="form-group">
+                    <label>Description</label>
+                    <textarea id="productDescription" rows="3" required></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary btn-block">Add Product</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="js/main.js"></script>
+    <script src="js/admin-dashboard.js"></script>
+</body>
+</html>

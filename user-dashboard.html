@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Dashboard - Ucleve</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <i class="fas fa-recycle"></i>
+                <span>Ucleve</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="marketplace.html">Marketplace</a></li>
+                <li><a href="sell-waste.html">Sell Waste</a></li>
+                <li><a href="user-dashboard.html" class="active">Dashboard</a></li>
+            </ul>
+            <div class="nav-actions">
+                <a href="cart.html" class="cart-icon">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="cart-count">0</span>
+                </a>
+                <button class="btn-login" onclick="logout()">Logout</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Dashboard Container -->
+    <div class="dashboard-container">
+        <!-- Sidebar -->
+        <aside class="dashboard-sidebar">
+            <div class="user-profile">
+                <div class="user-avatar">
+                    <i class="fas fa-user"></i>
+                </div>
+                <h3 id="userName">User</h3>
+                <p id="userEmail">user@example.com</p>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="#overview" class="nav-link active" onclick="showSection('overview')">
+                    <i class="fas fa-chart-line"></i> Overview
+                </a>
+                <a href="#waste-submissions" class="nav-link" onclick="showSection('waste-submissions')">
+                    <i class="fas fa-trash-alt"></i> My Waste Submissions
+                </a>
+                <a href="#orders" class="nav-link" onclick="showSection('orders')">
+                    <i class="fas fa-shopping-bag"></i> My Orders
+                </a>
+                <a href="#eco-rewards" class="nav-link" onclick="showSection('eco-rewards')">
+                    <i class="fas fa-award"></i> Eco Rewards
+                </a>
+                <a href="#carbon-tracker" class="nav-link" onclick="showSection('carbon-tracker')">
+                    <i class="fas fa-leaf"></i> Carbon Tracker
+                </a>
+                <a href="#profile" class="nav-link" onclick="showSection('profile')">
+                    <i class="fas fa-user-cog"></i> Profile Settings
+                </a>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="dashboard-main">
+            <!-- Overview Section -->
+            <section id="overview" class="dashboard-section active">
+                <h1>Dashboard Overview</h1>
+                
+                <!-- Stats Cards -->
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background: linear-gradient(135deg, #10b981, #059669);">
+                            <i class="fas fa-recycle"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3 id="totalWasteRecycled">0 kg</h3>
+                            <p>Total Waste Recycled</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background: linear-gradient(135deg, #3b82f6, #2563eb);">
+                            <i class="fas fa-dollar-sign"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3 id="totalEarnings">₹0</h3>
+                            <p>Total Earnings</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background: linear-gradient(135deg, #f59e0b, #d97706);">
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3 id="ecoPointsDisplay">0</h3>
+                            <p>Eco Points</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background: linear-gradient(135deg, #22c55e, #16a34a);">
+                            <i class="fas fa-leaf"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3 id="carbonSavedDisplay">0 kg</h3>
+                            <p>CO₂ Saved</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Charts -->
+                <div class="charts-grid">
+                    <div class="chart-card">
+                        <h3>Recycling Activity</h3>
+                        <canvas id="recyclingChart"></canvas>
+                    </div>
+                    <div class="chart-card">
+                        <h3>Material Distribution</h3>
+                        <canvas id="materialChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- Recent Activity -->
+                <div class="activity-card">
+                    <h3>Recent Activity</h3>
+                    <div id="recentActivity" class="activity-list">
+                        <!-- Activity items will be loaded here -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- Waste Submissions Section -->
+            <section id="waste-submissions" class="dashboard-section">
+                <h1>My Waste Submissions</h1>
+                <div id="wasteSubmissionsList" class="submissions-list">
+                    <!-- Submissions will be loaded here -->
+                </div>
+            </section>
+
+            <!-- Orders Section -->
+            <section id="orders" class="dashboard-section">
+                <h1>My Orders</h1>
+                <div id="ordersList" class="orders-list">
+                    <!-- Orders will be loaded here -->
+                </div>
+            </section>
+
+            <!-- Eco Rewards Section -->
+            <section id="eco-rewards" class="dashboard-section">
+                <h1>Eco Rewards Program</h1>
+                <div class="rewards-container">
+                    <div class="rewards-header">
+                        <div class="points-display">
+                            <h2 id="rewardsPoints">0</h2>
+                            <p>Available Points</p>
+                        </div>
+                        <div class="rewards-info">
+                            <p><i class="fas fa-info-circle"></i> Earn 10 points per kg of waste recycled</p>
+                            <p><i class="fas fa-gift"></i> Redeem points for discounts on products</p>
+                        </div>
+                    </div>
+                    <div class="rewards-grid">
+                        <div class="reward-card">
+                            <h3>5% Discount</h3>
+                            <p class="reward-points">100 Points</p>
+                            <button class="btn btn-primary" onclick="redeemReward(100, 5)">Redeem</button>
+                        </div>
+                        <div class="reward-card">
+                            <h3>10% Discount</h3>
+                            <p class="reward-points">200 Points</p>
+                            <button class="btn btn-primary" onclick="redeemReward(200, 10)">Redeem</button>
+                        </div>
+                        <div class="reward-card">
+                            <h3>15% Discount</h3>
+                            <p class="reward-points">300 Points</p>
+                            <button class="btn btn-primary" onclick="redeemReward(300, 15)">Redeem</button>
+                        </div>
+                        <div class="reward-card">
+                            <h3>20% Discount</h3>
+                            <p class="reward-points">500 Points</p>
+                            <button class="btn btn-primary" onclick="redeemReward(500, 20)">Redeem</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Carbon Tracker Section -->
+            <section id="carbon-tracker" class="dashboard-section">
+                <h1>Carbon Footprint Tracker</h1>
+                <div class="carbon-container">
+                    <div class="carbon-hero">
+                        <div class="carbon-visual">
+                            <i class="fas fa-globe-americas"></i>
+                        </div>
+                        <div class="carbon-stats">
+                            <h2 id="totalCarbonSaved">0 kg</h2>
+                            <p>Total CO₂ Saved</p>
+                            <div class="carbon-equivalent">
+                                <p><i class="fas fa-tree"></i> Equivalent to <strong id="treesPlanted">0</strong> trees planted</p>
+                                <p><i class="fas fa-car"></i> <strong id="kmDriven">0</strong> km of car driving avoided</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="chart-card">
+                        <h3>Monthly Carbon Impact</h3>
+                        <canvas id="carbonChart"></canvas>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Profile Section -->
+            <section id="profile" class="dashboard-section">
+                <h1>Profile Settings</h1>
+                <div class="profile-form">
+                    <form id="profileForm" onsubmit="updateProfile(event)">
+                        <div class="form-group">
+                            <label>Full Name</label>
+                            <input type="text" id="profileName" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Email</label>
+                            <input type="email" id="profileEmail" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Phone</label>
+                            <input type="tel" id="profilePhone" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Address</label>
+                            <textarea id="profileAddress" rows="3" required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Update Profile</button>
+                    </form>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="js/main.js"></script>
+    <script src="js/user-dashboard.js"></script>
+</body>
+</html>

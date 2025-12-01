@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sell Waste - Ucleve</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/sell-waste.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <i class="fas fa-recycle"></i>
+                <span>Ucleve</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="marketplace.html">Marketplace</a></li>
+                <li><a href="sell-waste.html" class="active">Sell Waste</a></li>
+                <li><a href="blogs.html">Blogs</a></li>
+                <li><a href="about.html">About</a></li>
+            </ul>
+            <div class="nav-actions">
+                <a href="cart.html" class="cart-icon">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="cart-count">0</span>
+                </a>
+                <button class="btn-login" onclick="openLoginModal()">Login</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <h1>Sell Your Waste Materials</h1>
+            <p>Turn your recyclables into cash. Get instant price estimates!</p>
+        </div>
+    </section>
+
+    <!-- Sell Waste Form -->
+    <section class="sell-waste-section">
+        <div class="container">
+            <div class="sell-waste-grid">
+                <!-- Form -->
+                <div class="waste-form-container">
+                    <h2>Submit Waste Details</h2>
+                    <form id="wasteForm" onsubmit="handleWasteSubmission(event)">
+                        <div class="form-group">
+                            <label>Material Type *</label>
+                            <select id="materialType" required onchange="updatePriceEstimate()">
+                                <option value="">Select Material</option>
+                                <option value="plastic">Plastic</option>
+                                <option value="paper">Paper</option>
+                                <option value="copper">Copper</option>
+                                <option value="iron">Iron</option>
+                                <option value="steel">Steel</option>
+                                <option value="glass">Glass</option>
+                                <option value="aluminum">Aluminum</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Weight (kg) *</label>
+                            <input type="number" id="weight" step="0.1" min="0.1" required onchange="updatePriceEstimate()">
+                        </div>
+
+                        <div class="form-group">
+                            <label>Description</label>
+                            <textarea id="description" rows="4" placeholder="Describe the condition and type of waste..."></textarea>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Upload Images</label>
+                            <input type="file" id="wasteImages" multiple accept="image/*" onchange="previewImages(event)">
+                            <div id="imagePreview" class="image-preview"></div>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Pickup Address *</label>
+                            <textarea id="pickupAddress" rows="3" required></textarea>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Preferred Pickup Date *</label>
+                            <input type="date" id="pickupDate" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Preferred Time Slot *</label>
+                            <select id="timeSlot" required>
+                                <option value="">Select Time</option>
+                                <option value="morning">Morning (9 AM - 12 PM)</option>
+                                <option value="afternoon">Afternoon (12 PM - 4 PM)</option>
+                                <option value="evening">Evening (4 PM - 7 PM)</option>
+                            </select>
+                        </div>
+
+                        <div class="price-estimate">
+                            <h3>Estimated Price</h3>
+                            <div class="price-display" id="priceDisplay">₹0.00</div>
+                            <p class="price-note">*Final price will be determined after quality check</p>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary btn-block">
+                            <i class="fas fa-check"></i> Submit Request
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Info Sidebar -->
+                <div class="info-sidebar">
+                    <div class="info-card">
+                        <h3><i class="fas fa-info-circle"></i> How It Works</h3>
+                        <ol>
+                            <li>Fill in the waste material details</li>
+                            <li>Upload clear images of the items</li>
+                            <li>Schedule a convenient pickup time</li>
+                            <li>Our team will collect and verify</li>
+                            <li>Get paid instantly after verification</li>
+                        </ol>
+                    </div>
+
+                    <div class="info-card">
+                        <h3><i class="fas fa-dollar-sign"></i> Current Rates</h3>
+                        <ul class="rate-list">
+                            <li>
+                                <span>Plastic</span>
+                                <strong>₹15-25/kg</strong>
+                            </li>
+                            <li>
+                                <span>Paper</span>
+                                <strong>₹8-12/kg</strong>
+                            </li>
+                            <li>
+                                <span>Copper</span>
+                                <strong>₹450-550/kg</strong>
+                            </li>
+                            <li>
+                                <span>Iron</span>
+                                <strong>₹25-35/kg</strong>
+                            </li>
+                            <li>
+                                <span>Steel</span>
+                                <strong>₹30-40/kg</strong>
+                            </li>
+                            <li>
+                                <span>Glass</span>
+                                <strong>₹5-8/kg</strong>
+                            </li>
+                            <li>
+                                <span>Aluminum</span>
+                                <strong>₹70-90/kg</strong>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="info-card">
+                        <h3><i class="fas fa-gift"></i> Earn Rewards</h3>
+                        <p>Earn 10 eco-points for every kg of waste recycled!</p>
+                        <p>Redeem points for discounts on marketplace products.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h3><i class="fas fa-recycle"></i> Ucleve</h3>
+                    <p>Smart recycling platform connecting people with sustainable solutions.</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="marketplace.html">Marketplace</a></li>
+                        <li><a href="sell-waste.html">Sell Waste</a></li>
+                        <li><a href="blogs.html">Blogs</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Contact</h4>
+                    <ul>
+                        <li><i class="fas fa-phone"></i> +91 98765 43210</li>
+                        <li><i class="fas fa-envelope"></i> info@ucleve.com</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Ucleve. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Login Modal -->
+    <div id="loginModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeLoginModal()">&times;</span>
+            <h2>Login to Ucleve</h2>
+            <div class="tab-buttons">
+                <button class="tab-btn active" onclick="showTab('user')">User</button>
+                <button class="tab-btn" onclick="showTab('admin')">Admin</button>
+                <button class="tab-btn" onclick="showTab('recycler')">Recycler</button>
+            </div>
+            <form id="loginForm" onsubmit="handleLogin(event)">
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" id="loginEmail" required>
+                </div>
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" id="loginPassword" required>
+                </div>
+                <button type="submit" class="btn btn-primary btn-block">Login</button>
+            </form>
+            <p class="modal-footer">Don't have an account? <a href="#" onclick="openRegisterModal()">Register</a></p>
+        </div>
+    </div>
+
+    <!-- Register Modal -->
+    <div id="registerModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeRegisterModal()">&times;</span>
+            <h2>Create Account</h2>
+            <form id="registerForm" onsubmit="handleRegister(event)">
+                <div class="form-group">
+                    <label>Full Name</label>
+                    <input type="text" id="regName" required>
+                </div>
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" id="regEmail" required>
+                </div>
+                <div class="form-group">
+                    <label>Phone</label>
+                    <input type="tel" id="regPhone" required>
+                </div>
+                <div class="form-group">
+                    <label>Address</label>
+                    <textarea id="regAddress" rows="3" required></textarea>
+                </div>
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" id="regPassword" required>
+                </div>
+                <button type="submit" class="btn btn-primary btn-block">Register</button>
+            </form>
+            <p class="modal-footer">Already have an account? <a href="#" onclick="openLoginModal()">Login</a></p>
+        </div>
+    </div>
+
+    <script src="js/main.js"></script>
+    <script src="js/sell-waste.js"></script>
+</body>
+</html>

@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recycler Dashboard - Ucleve</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <i class="fas fa-recycle"></i>
+                <span>Ucleve Recycler</span>
+            </div>
+            <div class="nav-actions">
+                <button class="btn-login" onclick="logout()">Logout</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Dashboard Container -->
+    <div class="dashboard-container">
+        <!-- Sidebar -->
+        <aside class="dashboard-sidebar">
+            <div class="user-profile">
+                <div class="user-avatar">
+                    <i class="fas fa-truck"></i>
+                </div>
+                <h3>Recycler Panel</h3>
+                <p>Pickup & Processing</p>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="#overview" class="nav-link active" onclick="showRecyclerSection('overview')">
+                    <i class="fas fa-chart-line"></i> Overview
+                </a>
+                <a href="#pickups" class="nav-link" onclick="showRecyclerSection('pickups')">
+                    <i class="fas fa-truck"></i> Pickup Requests
+                </a>
+                <a href="#processing" class="nav-link" onclick="showRecyclerSection('processing')">
+                    <i class="fas fa-cogs"></i> Processing
+                </a>
+                <a href="#completed" class="nav-link" onclick="showRecyclerSection('completed')">
+                    <i class="fas fa-check-circle"></i> Completed
+                </a>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="dashboard-main">
+            <!-- Overview Section -->
+            <section id="overview" class="dashboard-section active">
+                <h1>Recycler Dashboard</h1>
+                
+                <!-- Stats Cards -->
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background: linear-gradient(135deg, #f59e0b, #d97706);">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3 id="pendingPickups">0</h3>
+                            <p>Pending Pickups</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background: linear-gradient(135deg, #3b82f6, #2563eb);">
+                            <i class="fas fa-spinner"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3 id="processingCount">0</h3>
+                            <p>In Processing</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background: linear-gradient(135deg, #22c55e, #16a34a);">
+                            <i class="fas fa-check"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3 id="completedCount">0</h3>
+                            <p>Completed Today</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background: linear-gradient(135deg, #10b981, #059669);">
+                            <i class="fas fa-weight"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3 id="totalWeight">0 kg</h3>
+                            <p>Total Collected</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Today's Schedule -->
+                <div class="activity-card">
+                    <h3>Today's Pickup Schedule</h3>
+                    <div id="todaySchedule" class="activity-list">
+                        <!-- Schedule items will be loaded here -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- Pickup Requests Section -->
+            <section id="pickups" class="dashboard-section">
+                <h1>Pickup Requests</h1>
+                <div id="pickupsList" class="submissions-list">
+                    <!-- Pickup requests will be loaded here -->
+                </div>
+            </section>
+
+            <!-- Processing Section -->
+            <section id="processing" class="dashboard-section">
+                <h1>In Processing</h1>
+                <div id="processingList" class="submissions-list">
+                    <!-- Processing items will be loaded here -->
+                </div>
+            </section>
+
+            <!-- Completed Section -->
+            <section id="completed" class="dashboard-section">
+                <h1>Completed Collections</h1>
+                <div id="completedList" class="submissions-list">
+                    <!-- Completed items will be loaded here -->
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="js/main.js"></script>
+    <script src="js/recycler-dashboard.js"></script>
+</body>
+</html>

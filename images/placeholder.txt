@@ -1,0 +1,10 @@
+This folder is for storing images.
+
+You can add the following images to enhance the website:
+- hero-recycling.svg (or .png) - Hero section illustration
+- Product images
+- Blog images
+- Team member photos
+- Material icons
+
+For now, the website uses Font Awesome icons and emoji as placeholders.
